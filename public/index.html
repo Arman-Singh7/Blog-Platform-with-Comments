@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Blog</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo" id="nav-logo">Nexus</h1>
+      <div class="nav-actions" id="nav-actions">
+        <!-- Auth buttons will be injected here -->
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Auth Section -->
+    <section id="auth-section" class="hidden glass-panel">
+      <div class="auth-toggle">
+        <button id="show-login" class="active">Login</button>
+        <button id="show-register">Register</button>
+      </div>
+      <form id="auth-form">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit" id="auth-submit" class="btn-primary" style="width:100%">Login</button>
+      </form>
+      <div id="auth-error" class="error-msg"></div>
+    </section>
+
+    <!-- Blog Feed Section -->
+    <section id="feed-section">
+      <div class="feed-header">
+        <h2>Latest Posts</h2>
+        <button id="btn-new-post" class="btn-primary hidden">New Post</button>
+      </div>
+      <div id="posts-container" class="posts-grid">
+        <!-- Posts will be injected here -->
+      </div>
+    </section>
+
+    <!-- Create/Edit Post Modal -->
+    <div id="post-modal" class="modal hidden">
+      <div class="modal-content glass-panel">
+        <span class="close-modal">&times;</span>
+        <h2 id="post-modal-title">Create Post</h2>
+        <form id="post-form" style="margin-top:1rem">
+          <input type="hidden" id="edit-post-id">
+          <input type="text" id="post-title" placeholder="Post Title" required>
+          <textarea id="post-content" placeholder="Write your thoughts..." required></textarea>
+          <button type="submit" class="btn-primary">Publish</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Single Post Section -->
+    <section id="single-post-section" class="hidden">
+      <button id="btn-back" class="btn-secondary">&larr; Back to Feed</button>
+      <article id="single-post-content" class="glass-panel" style="margin-top:1rem">
+        <!-- Single post content here -->
+      </article>
+      
+      <div class="comments-section" style="margin-top: 2rem">
+        <h3>Comments</h3>
+        <form id="comment-form" class="hidden" style="margin-bottom: 2rem">
+          <textarea id="comment-content" placeholder="Add a comment..." required></textarea>
+          <button type="submit" class="btn-primary">Post Comment</button>
+        </form>
+        <div id="comments-container">
+          <!-- Comments will be injected here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
